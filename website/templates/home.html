@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 align="center">Course Register</h1>
+<p align="center">Enter Course</p>
+
+<form method="POST">
+  <div class="form-group">
+    <label for="course1">1</label>
+    <input type="text" name="course1" id="course1" class="form-control" />
+  </div>
+  <div class="form-group">
+    <label for="course2">2</label>
+    <input type="text" name="course2" id="course2" class="form-control" />
+  </div>
+  <div class="form-group">
+    <label for="course3">3</label>
+    <input type="text" name="course3" id="course3" class="form-control" />
+  </div>
+  <br />
+  <div align="center">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+</form>
+
+<hr />
+
+<!-- ✅ Show registered courses -->
+<h2 align="center">Your Courses</h2>
+<ul class="list-group list-group-flush">
+  {% for course in user.courses %}
+    <li class="list-group-item">{{ course.name }}</li>
+  {% else %}
+    <li class="list-group-item">No courses registered yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
